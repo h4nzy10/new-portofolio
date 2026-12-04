@@ -1,275 +1,515 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./src/style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ahmad Farhan — Frontend &amp; App Developer</title>
+    <meta
+      name="description"
+      content="Portofolio Ahmad Farhan (h4nzy10): antarmuka web dengan Next.js, aplikasi Flutter, dan API Node — dari klon marketplace dan e-commerce UMKM sampai profil kota."
+    />
+    <meta name="theme-color" content="#0b0a09" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <!-- This Is Example Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ahmad Farhan — Frontend &amp; App Developer" />
+    <meta
+      property="og:description"
+      content="Web, mobile, dan API. Karya nyata dari @h4nzy10."
+    />
+    <meta property="og:image" content="/previews/tokpedclone.png" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- This Is An Icon -->
-    <script src="https://unpkg.com/feather-icons"></script>
-    <title>My Portofolio</title>
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
   </head>
 
   <body>
-    <!-- Navbar -->
-    <nav>
-      <div class="title">
-        <a href="#">Farhan's <span>Portofolio</span></a>
-      </div>
+    <a class="skip" href="#main">Lewati ke konten</a>
 
-      <div class="item">
-        <div class="nv">
-          <a href="#">Home</a>
-         <a href="#p1">About</a>
-         <a href="#p2">Skills</a>
-         <a href="#p3">Projects</a>
-         <a href="#p4">Mail</a>
+    <div class="boot" id="boot" aria-hidden="true">
+      <div class="boot__inner">
+        <span class="boot__mark">AF</span>
+        <span class="boot__count" id="bootCount">00</span>
       </div>
-        
-        <div class="icn">
-          <a href="https://www.instagram.com/hnzz_wkwk" class="ig"> <i data-feather="instagram" class=""></i></a>
-         <a href="https://www.github.com/HanzzWkwk" class="gh"> <i data-feather="github" class=""></i></a>
-         <a href="https://id.linkedin.com/" class="lkd"> <i data-feather="linkedin" class=""></i></a>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+    <header class="head" id="head">
+      <div class="head__inner">
+        <a class="brand" href="#top">
+          <span class="brand__mark" aria-hidden="true">AF</span>
+          <span class="brand__name">Ahmad Farhan<span class="brand__dot" aria-hidden="true">.</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Navigasi utama">
+          <a class="nav__link" href="#top" data-nav>Atas</a>
+          <a class="nav__link" href="#work">Karya</a>
+          <a class="nav__link" href="#stack">Stack</a>
+          <a class="nav__link" href="#about">Tentang</a>
+          <a class="nav__link" href="#contact">Kontak</a>
+        </nav>
+
+        <div class="head__actions">
+          <button class="iconbtn" id="motionToggle" type="button" aria-pressed="false" title="Kurangi animasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 12h4l2.5-6 3 12L16 12h4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="sr-only">Kurangi animasi</span>
+          </button>
+
+          <button class="cmdk" id="paletteOpen" type="button" aria-keyshortcuts="Control+K Meta+K">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4 4" stroke-linecap="round" />
+            </svg>
+            <span class="cmdk__label">Cari</span>
+            <kbd>⌘K</kbd>
+          </button>
         </div>
       </div>
-    </nav>
+    </header>
 
-    <!-- Home -->
-    <main>
-      <div class="hero">
-        <h1>
-          Ahmad Farhan's <br />
-          Portofolio Website
-        </h1>
-        <hr />
-        <br />
-        <a href="">Get Started</a>
-      </div>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="heroTitle">
+        <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
+        <div class="hero__veil" aria-hidden="true"></div>
 
-      <div class="p1" id="p1">
-        <h2>1</h2>
-      </div>
+        <div class="wrap hero__inner">
+          <div class="hero__copy">
+            <p class="kicker hero__kicker" data-reveal>
+              <span class="dot" aria-hidden="true"></span>
+              Portofolio 2026
+              <span class="kicker__sep" aria-hidden="true">/</span>
+              <a href="https://github.com/h4nzy10" target="_blank" rel="noopener">@h4nzy10</a>
+            </p>
 
-      <!-- About Me -->
-      <div class="aboutme">
-        <div class="img">
-          <img src="./assets/abtm.png" alt="" />
+            <h1 class="display" id="heroTitle">
+              <span class="display__line"><span class="display__word">Ahmad</span></span>
+              <span class="display__line"><span class="display__word display__word--2">Farhan<span class="display__mark" aria-hidden="true">.</span></span></span>
+            </h1>
+
+            <p class="hero__lede" data-reveal>
+              Saya membangun antarmuka web dan aplikasi mobile.
+              <em class="serif">Dari klon marketplace dan e-commerce UMKM sampai profil kota.</em>
+            </p>
+
+            <div class="hero__cta" data-reveal>
+              <a class="btn btn--primary" href="#work" data-magnetic>
+                <span>Lihat karya</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="#contact" data-magnetic>Ngobrol dulu</a>
+            </div>
+
+            <dl class="hero__meta" data-reveal>
+              <div>
+                <dt>Repositori</dt>
+                <dd><span data-count="17">17</span> publik</dd>
+              </div>
+              <div>
+                <dt>Demo</dt>
+                <dd><span data-count="3">3</span> online</dd>
+              </div>
+              <div>
+                <dt>Platform</dt>
+                <dd>Web &amp; mobile</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="portrait" data-reveal>
+            <div class="portrait__frame" data-tilt>
+              <img
+                src="./assets/abtm.png"
+                alt="Ahmad Farhan"
+                width="665"
+                height="559"
+                decoding="async"
+              />
+              <span class="portrait__tag" aria-hidden="true">AF / 2026</span>
+            </div>
+            <figcaption class="portrait__cap">
+              <span class="portrait__dot" aria-hidden="true"></span>
+              Sedang belajar, sedang membangun.
+            </figcaption>
+          </figure>
         </div>
-        <div class="desc">
-          <p>
-            Sed ut perspiciatis unde omnis iste natus error sit voluptatem
-            <br />
-            accusantium doloremque laudantium, totam rem aperiam,<br />
-            eaque ipsa quae ab illo inventore veritatis et quasi architecto
-            <br />
-            beatae vitae dicta sunt explicabo. Nemo enim ipsam<br />
-            voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed<br />
-            quia consequuntur magni dolores eos qui ratione voluptatem<br />
-            sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum
+
+        <a class="scrollcue" href="#about" aria-label="Gulir ke bagian tentang">
+          <span class="scrollcue__line" aria-hidden="true"></span>
+          <span class="scrollcue__text">gulir</span>
+        </a>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Next.js</span><span class="marquee__sep">✦</span>
+          <span>Flutter</span><span class="marquee__sep">✦</span>
+          <span>TypeScript</span><span class="marquee__sep">✦</span>
+          <span>Supabase</span><span class="marquee__sep">✦</span>
+          <span>Tailwind CSS</span><span class="marquee__sep">✦</span>
+          <span>Node.js</span><span class="marquee__sep">✦</span>
+          <span>Python</span><span class="marquee__sep">✦</span>
+          <span>Vite</span><span class="marquee__sep">✦</span>
+          <span>Next.js</span><span class="marquee__sep">✦</span>
+          <span>Flutter</span><span class="marquee__sep">✦</span>
+          <span>TypeScript</span><span class="marquee__sep">✦</span>
+          <span>Supabase</span><span class="marquee__sep">✦</span>
+          <span>Tailwind CSS</span><span class="marquee__sep">✦</span>
+          <span>Node.js</span><span class="marquee__sep">✦</span>
+          <span>Python</span><span class="marquee__sep">✦</span>
+          <span>Vite</span><span class="marquee__sep">✦</span>
+        </div>
+      </div>
+
+      <section class="section" id="about" aria-labelledby="aboutTitle">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker"><span class="kicker__num">01</span> Tentang</p>
+            <h2 class="h2" id="aboutTitle">Belajar dengan <em class="serif">mengirim</em>.</h2>
+          </div>
+
+          <div class="about">
+            <div class="about__body">
+              <p class="about__lead" data-reveal>
+                Saya Ahmad Farhan — di GitHub, <strong>h4nzy10</strong>. Isi akun saya adalah
+                jejak proses: halaman statis pertama, CRUD dengan Supabase, klon marketplace
+                dengan Next.js, lalu aplikasi Flutter untuk UMKM furnitur.
+              </p>
+              <p data-reveal>
+                Sebagian besar proyek dimulai dari tugas, lalu tumbuh jadi sesuatu yang ingin
+                saya tunjukkan. Tidak semuanya selesai, dan yang selesai tidak semuanya masih
+                online — kolom status di setiap karya menyebut apa adanya.
+              </p>
+
+              <blockquote class="quote" data-reveal>
+                <p>“Still Learning.”</p>
+                <cite>Bio GitHub, @h4nzy10</cite>
+              </blockquote>
+            </div>
+
+            <dl class="facts" data-reveal>
+              <div><dt>Nama</dt><dd>Ahmad Farhan</dd></div>
+              <div><dt>GitHub</dt><dd><a href="https://github.com/h4nzy10" target="_blank" rel="noopener">@h4nzy10</a></dd></div>
+              <div><dt>Fokus</dt><dd>Web, mobile, API</dd></div>
+              <div><dt>Bahasa</dt><dd>JavaScript, TypeScript, Dart, Python</dd></div>
+              <div><dt>Status</dt><dd>Masih belajar — dan terbuka pada masukan</dd></div>
+              <div><dt>Sejak</dt><dd>Repo publik pertama: Profil Kota Depok</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--ruled" id="stack" aria-labelledby="stackTitle">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker"><span class="kicker__num">02</span> Stack</p>
+            <h2 class="h2" id="stackTitle">Alat kerja, <em class="serif">bukan</em> daftar panjang.</h2>
+            <p class="sec-head__note">Klik satu teknologi untuk melihat di proyek mana ia dipakai.</p>
+          </div>
+
+          <div class="stack">
+            <div class="chips" role="group" aria-label="Teknologi yang dipakai">
+              <button class="chip" type="button" data-stack="nextjs" data-projects="tokped siswa" aria-pressed="false">Next.js</button>
+              <button class="chip" type="button" data-stack="react" data-projects="tokped siswa" aria-pressed="false">React</button>
+              <button class="chip" type="button" data-stack="flutter" data-projects="jatiluxe blogger" aria-pressed="false">Flutter</button>
+              <button class="chip" type="button" data-stack="typescript" data-projects="siswa" aria-pressed="false">TypeScript</button>
+              <button class="chip" type="button" data-stack="javascript" data-projects="tokped jatiluxe" aria-pressed="false">JavaScript</button>
+              <button class="chip" type="button" data-stack="dart" data-projects="jatiluxe blogger" aria-pressed="false">Dart</button>
+              <button class="chip" type="button" data-stack="supabase" data-projects="siswa" aria-pressed="false">Supabase</button>
+              <button class="chip" type="button" data-stack="tailwind" data-projects="tokped siswa" aria-pressed="false">Tailwind CSS</button>
+              <button class="chip" type="button" data-stack="node" data-projects="jatiluxe" aria-pressed="false">Node.js</button>
+              <button class="chip" type="button" data-stack="python" data-projects="login" aria-pressed="false">Python</button>
+              <button class="chip" type="button" data-stack="html" data-projects="depok" aria-pressed="false">HTML</button>
+              <button class="chip" type="button" data-stack="css" data-projects="depok" aria-pressed="false">CSS</button>
+              <button class="chip" type="button" data-stack="php" data-projects="" aria-pressed="false">PHP</button>
+              <button class="chip" type="button" data-stack="sql" data-projects="" aria-pressed="false">MySQL</button>
+              <button class="chip" type="button" data-stack="java" data-projects="" aria-pressed="false">Java</button>
+              <button class="chip" type="button" data-stack="ruby" data-projects="" aria-pressed="false">Ruby</button>
+            </div>
+
+            <div class="stack__panel">
+              <p class="stack__hint" id="stackHint">Pilih teknologi di samping.</p>
+              <div id="stackUses" class="stack__uses" aria-live="polite">
+                <p class="stack__empty">
+                  Teknologi yang saya pakai tersebar di 17 repo publik. Pilih salah satu untuk
+                  melihat kaitannya dengan karya unggulan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="workTitle">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker"><span class="kicker__num">03</span> Karya</p>
+            <h2 class="h2" id="workTitle">Enam yang paling <em class="serif">mewakili</em>.</h2>
+            <p class="sec-head__note">Sisanya ada di <a href="https://github.com/h4nzy10?tab=repositories" target="_blank" rel="noopener">GitHub</a>.</p>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filter karya">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
+            <button class="filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+            <button class="filter" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+            <button class="filter" type="button" data-filter="cli" aria-pressed="false">CLI</button>
+            <span class="filters__count" id="filterCount" aria-live="polite">6 karya</span>
+          </div>
+
+          <div class="grid" id="workGrid">
+            <article class="card card--wide" data-project="tokped" data-tags="web">
+              <a class="card__media" href="https://tokpedclone.vercel.app" target="_blank" rel="noopener" aria-label="Buka TokpedClone">
+                <img src="/previews/tokpedclone.png" alt="Tangkapan layar TokpedClone" width="1440" height="900" loading="lazy" decoding="async" />
+                <span class="card__badge card__badge--live">Live</span>
+              </a>
+              <div class="card__body">
+                <p class="card__meta"><span>01</span><span>Web</span><span>Next.js</span></p>
+                <h3 class="card__title">TokpedClone</h3>
+                <p class="card__desc">Halaman perusahaan Tokopedia dibangun ulang: hero pencarian, cerita misi, dan deretan angka.</p>
+                <div class="card__actions">
+                  <button class="linkbtn" type="button" data-open="tokped">Detail<span aria-hidden="true">→</span></button>
+                  <span class="card__status">demo online</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-project="jatiluxe" data-tags="mobile">
+              <a class="card__media" href="https://github.com/h4nzy10/jatiluxe-app" target="_blank" rel="noopener" aria-label="Buka repo Jatiluxe">
+                <img src="/previews/jatiluxe-logo.png" alt="Logo Jatiluxe" width="500" height="500" loading="lazy" decoding="async" />
+                <span class="card__badge">Flutter</span>
+              </a>
+              <div class="card__body">
+                <p class="card__meta"><span>02</span><span>Mobile</span><span>Dart</span></p>
+                <h3 class="card__title">Jatiluxe</h3>
+                <p class="card__desc">E-commerce UMKM furnitur kayu: aplikasi Flutter dengan API Node terpisah.</p>
+                <div class="card__actions">
+                  <button class="linkbtn" type="button" data-open="jatiluxe">Detail<span aria-hidden="true">→</span></button>
+                  <span class="card__status card__status--warn">API offline</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-project="siswa" data-tags="web">
+              <a class="card__media" href="https://github.com/h4nzy10/CRUD_DATA_SISWA" target="_blank" rel="noopener" aria-label="Buka repo CRUD Data Siswa">
+                <div class="card__art" aria-hidden="true">
+                  <span class="card__artRow"></span><span class="card__artRow"></span>
+                  <span class="card__artRow"></span><span class="card__artRow"></span>
+                  <span class="card__artLabel">siswa.db</span>
+                </div>
+                <span class="card__badge">Repo</span>
+              </a>
+              <div class="card__body">
+                <p class="card__meta"><span>03</span><span>Web</span><span>Supabase</span></p>
+                <h3 class="card__title">CRUD Data Siswa</h3>
+                <p class="card__desc">Next.js 16, TypeScript, dan Supabase — tabel data dengan sesi server.</p>
+                <div class="card__actions">
+                  <button class="linkbtn" type="button" data-open="siswa">Detail<span aria-hidden="true">→</span></button>
+                  <span class="card__status">repo publik</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card--wide" data-project="depok" data-tags="web">
+              <a class="card__media" href="https://h4nzy10.github.io/profil-kota-depok/" target="_blank" rel="noopener" aria-label="Buka Profil Kota Depok">
+                <img src="/previews/depok.png" alt="Tangkapan layar Profil Kota Depok" width="1440" height="900" loading="lazy" decoding="async" />
+                <span class="card__badge card__badge--live">Live</span>
+              </a>
+              <div class="card__body">
+                <p class="card__meta"><span>04</span><span>Web</span><span>HTML</span></p>
+                <h3 class="card__title">Profil Kota Depok</h3>
+                <p class="card__desc">Proyek publik pertama: sejarah, geografi, dan pemerintahan Kota Depok.</p>
+                <div class="card__actions">
+                  <button class="linkbtn" type="button" data-open="depok">Detail<span aria-hidden="true">→</span></button>
+                  <span class="card__status">demo online</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-project="blogger" data-tags="mobile">
+              <a class="card__media" href="https://github.com/h4nzy10/BloggerGo" target="_blank" rel="noopener" aria-label="Buka repo BloggerGo">
+                <div class="card__art card__art--alt" aria-hidden="true">
+                  <span class="card__artLine card__artLine--lg"></span>
+                  <span class="card__artLine"></span>
+                  <span class="card__artLine card__artLine--sm"></span>
+                  <span class="card__artLabel">blogger.go</span>
+                </div>
+                <span class="card__badge">Repo</span>
+              </a>
+              <div class="card__body">
+                <p class="card__meta"><span>05</span><span>Mobile</span><span>Dart</span></p>
+                <h3 class="card__title">BloggerGo</h3>
+                <p class="card__desc">Aplikasi catatan: klien Dart dan lapisan database dalam satu repo.</p>
+                <div class="card__actions">
+                  <button class="linkbtn" type="button" data-open="blogger">Detail<span aria-hidden="true">→</span></button>
+                  <span class="card__status">repo publik</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-project="login" data-tags="cli">
+              <a class="card__media" href="https://github.com/h4nzy10/sistem-login-crud" target="_blank" rel="noopener" aria-label="Buka repo sistem login CRUD">
+                <div class="card__art card__art--term" aria-hidden="true">
+                  <span class="card__term"><span class="card__prompt">$</span> python login.py</span>
+                  <span class="card__term card__term--dim">user ▸ h4nzy</span>
+                  <span class="card__term card__term--ok">200 OK — masuk</span>
+                  <span class="card__artLabel">terminal</span>
+                </div>
+                <span class="card__badge">Repo</span>
+              </a>
+              <div class="card__body">
+                <p class="card__meta"><span>06</span><span>CLI</span><span>Python</span></p>
+                <h3 class="card__title">sistem-login-crud</h3>
+                <p class="card__desc">Alur login berbasis CRUD yang berjalan di terminal, ditulis dengan Python.</p>
+                <div class="card__actions">
+                  <button class="linkbtn" type="button" data-open="login">Detail<span aria-hidden="true">→</span></button>
+                  <span class="card__status">repo publik</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="grid__empty" id="gridEmpty" hidden>
+            Tidak ada karya dengan filter itu. <button class="linkbtn" type="button" data-filter="all">Tampilkan semua</button>
           </p>
-          <div class="dcv">
-            <a href="./assets/besok-aja.png" download="">Download Portofolio</a>
-          </div>
         </div>
-      </div>
-      <div class="p2" id="p2"><h2>2</h2></div>
+      </section>
 
-      <!-- My Skills -->
-      <div class="myskill">
-        <div class="title2">
-          <h1>My Skills</h1>
-        </div>
-        <div class="br1">
-          <div class="cutcard">
-            <div class="icon"><img src="./assets/html.png" alt="HTML" /></div>
+      <section class="section section--contact" id="contact" aria-labelledby="contactTitle">
+        <div class="wrap contact">
+          <div class="contact__copy">
+            <p class="kicker"><span class="kicker__num">04</span> Kontak</p>
+            <h2 class="h2" id="contactTitle">Punya ide? <em class="serif">Kirim</em> pesan.</h2>
+            <p class="contact__lede">Formulir ini dikirim lewat Formspree. Kalau gagal, GitHub selalu terbuka.</p>
+
+            <ul class="contact__links">
+              <li><a href="https://github.com/h4nzy10" target="_blank" rel="noopener"><span>GitHub</span><span class="contact__linkMeta">@h4nzy10</span></a></li>
+              <li><a href="https://github.com/h4nzy10?tab=repositories" target="_blank" rel="noopener"><span>Repositori</span><span class="contact__linkMeta">17 publik</span></a></li>
+              <li><a href="https://my-portofolio-seven-omega.vercel.app" target="_blank" rel="noopener"><span>Versi lama</span><span class="contact__linkMeta">situs ini, sebelumnya</span></a></li>
+            </ul>
           </div>
-          <div class="cutcard">
-            <div class="icon"><img src="./assets/php.png" alt="PHP" /></div>
-          </div>
-          <div class="cutcard">
-            <div class="icon"><img src="./assets/sql.png" alt="MySQL" /></div>
-          </div>
-          <div class="cutcard">
-            <div class="icon">
-              <img src="./assets/ndjs.png" alt="Node JS" />
+
+          <form class="form" id="contactForm" action="https://formspree.io/f/xzzqqqav" method="POST" novalidate>
+            <div class="field">
+              <label for="name">Nama</label>
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="Nama kamu" required minlength="2" />
+              <p class="field__error" id="nameError" hidden></p>
             </div>
-          </div>
-          <div class="cutcard">
-            <div class="icon">
-              <img src="./assets/js.png" alt="JavaScript" />
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="nama@email.com" required />
+              <p class="field__error" id="emailError" hidden></p>
             </div>
-          </div>
-        </div>
-        <div class="br2">
-          <div class="cutcard">
-            <div class="icon"><img src="./assets/jv.png" alt="Java" /></div>
-          </div>
-          <div class="cutcard">
-            <div class="icon"><img src="./assets/css.png" alt="CSS" /></div>
-          </div>
-          <div class="cutcard">
-            <div class="icon"><img src="./assets/py.png" alt="Python" /></div>
-          </div>
-          <div class="cutcard">
-            <div class="icon"><img src="./assets/rb.png" alt="Ruby" /></div>
-          </div>
-          <div class="cutcard">
-            <div class="icon">
-              <img src="./assets/tsc.png" alt="TypeScript" />
+
+            <div class="field">
+              <label for="message">Pesan</label>
+              <textarea id="message" name="message" rows="4" placeholder="Ceritakan singkat proyek atau pertanyaanmu" required minlength="10" aria-describedby="messageCount"></textarea>
+              <div class="field__row">
+                <p class="field__error" id="messageError" hidden></p>
+                <span class="field__count" id="messageCount" aria-live="polite">0 / 10</span>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
-      <div class="p3" id="p3"><h1>3</h1></div>
-      <!-- My Project -->
-      <div class="pj">
-        <div class="tpj">
-          <h1>My Project</h1>
-          <br />
-          <p>
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit.<br />
-            Vel dolor error dolorem corporis beatae nam reprehenderit, aliquam
-            vero impedit odio nisi ratione voluptates illo excepturi sed numquam
-            possimus placeat minus!
-          </p>
-        </div>
-        <div class="mpj1">
-          <div class="pct">
-            <img src="./assets/depok profile.png" alt="Depok City Profile" />
-          </div>
-          <div class="dsc">
-            <div class="par">
-              <h2>Project 1</h2>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit,<br />
-                sed do eiusmod tempor incididunt ut labore et dolore<br />
-                magna aliqua. Ut enim ad minim veniam, quis nostrud<br />
-                exercitation ullamco laboris nisi ut aliquip ex ea<br />
-                commodo consequat.
-              </p>
+
+            <div class="hp" aria-hidden="true">
+              <label for="_gotcha">Jangan diisi</label>
+              <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
             </div>
-            <div class="btnp">
-              <a href="https://hanzzwkwk.github.io/profil-kota-depok/"
-                >Go To Project</a
-              >
-            </div>
-          </div>
-        </div>
-        <div class="mpj2">
-          <div class="pct">
-            <img src="./assets/depok profile.png" alt="Depok City Profile" />
-          </div>
-          <div class="dsc">
-            <div class="par">
-              <h2>Project 2</h2>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit,<br />
-                sed do eiusmod tempor incididunt ut labore et dolore<br />
-                magna aliqua. Ut enim ad minim veniam, quis nostrud<br />
-                exercitation ullamco laboris nisi ut aliquip ex ea<br />
-                commodo consequat.
-              </p>
-            </div>
-            <div class="btnp">
-              <a href="https://hanzzwkwk.github.io/profil-kota-depok/"
-                >Go To Project</a
-              >
-            </div>
-          </div>
-        </div>
-        <div class="mpj1">
-          <div class="pct">
-            <img src="./assets/depok profile.png" alt="Depok City Profile" />
-          </div>
-          <div class="dsc">
-            <div class="par">
-              <h2>Project 3</h2>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit,<br />
-                sed do eiusmod tempor incididunt ut labore et dolore<br />
-                magna aliqua. Ut enim ad minim veniam, quis nostrud<br />
-                exercitation ullamco laboris nisi ut aliquip ex ea<br />
-                commodo consequat.
-              </p>
-            </div>
-            <div class="btnp">
-              <a href="https://hanzzwkwk.github.io/profil-kota-depok/"
-                >Go To Project</a
-              >
-            </div>
-          </div>
-        </div>
-        <div class="mpj2">
-          <div class="pct">
-            <img src="./assets/depok profile.png" alt="Depok City Profile" />
-          </div>
-          <div class="dsc">
-            <div class="par">
-              <h2>Project 4</h2>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit,<br />
-                sed do eiusmod tempor incididunt ut labore et dolore<br />
-                magna aliqua. Ut enim ad minim veniam, quis nostrud<br />
-                exercitation ullamco laboris nisi ut aliquip ex ea<br />
-                commodo consequat.
-              </p>
-            </div>
-            <div class="btnp">
-              <a href="https://hanzzwkwk.github.io/profil-kota-depok/"
-                >Go To Project</a
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="ttlcnt" id="p4"><h3>Contact Me</h3></div>
-      <div class="cntct">
-        <div class="frm">
-          <form action="https://formspree.io/f/xzzqqqav" method="POST">
-            <input type="text" name="name" placeholder="Your name" id="name" />
-            <br />
-            <input
-              type="email"
-              name="email"
-              placeholder="Your email"
-              id="email"
-              required
-            />
-            <br />
-            <textarea
-              name="message"
-              placeholder="Message"
-              id="message"
-              required
-            ></textarea>
-            <br />
-            <button type="submit" id="sub">Send</button>
+
+            <button class="btn btn--primary btn--block" type="submit" id="submitBtn">
+              <span>Kirim pesan</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form__note">Data hanya dipakai untuk membalas pesan. Tidak ada newsletter.</p>
           </form>
         </div>
-        <div class="imgc"><img src="./assets/image.png" alt="" /></div>
-      </div>
+      </section>
     </main>
-    <footer>
-      <a href="https://github.com/HanzzWkwk">
-        <i data-feather="github" class="github"></i>
-      </a>
-      <h3>&#169; 2025, Ahmad Farhan. All Right Reserved</h3>
+
+    <footer class="foot">
+      <div class="wrap foot__inner">
+        <div class="foot__brand">
+          <span class="foot__mark" aria-hidden="true">AF</span>
+          <p>© <span id="year">2026</span> Ahmad Farhan. Dibangun dari nol dengan HTML, CSS, dan JavaScript.</p>
+        </div>
+        <div class="foot__links">
+          <a href="#top">Ke atas <span aria-hidden="true">↑</span></a>
+          <a href="https://github.com/h4nzy10" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </footer>
-    <script>
-      feather.replace();
-    </script>
-    <script src="./src/main.js"></script>
+
+    <dialog class="dlg" id="projectDialog" aria-labelledby="dlgTitle">
+      <div class="dlg__panel">
+        <button class="dlg__nav dlg__nav--prev" type="button" data-dlg-prev aria-label="Proyek sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="dlg__close" type="button" data-close aria-label="Tutup detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div class="dlg__body" id="dlgContent"></div>
+        <button class="dlg__nav dlg__nav--next" type="button" data-dlg-next aria-label="Proyek berikutnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <dialog class="palette" id="paletteDialog" aria-labelledby="paletteLabel">
+      <div class="palette__panel">
+        <div class="palette__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" stroke-linecap="round" />
+          </svg>
+          <label class="sr-only" for="paletteInput" id="paletteLabel">Cari bagian, proyek, atau tautan</label>
+          <input
+            id="paletteInput"
+            type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="paletteList"
+            aria-autocomplete="list"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Cari bagian, proyek, atau tautan…"
+          />
+          <kbd>esc</kbd>
+        </div>
+        <ul class="palette__list" id="paletteList" role="listbox" aria-label="Hasil pencarian"></ul>
+        <p class="palette__empty" id="paletteEmpty" hidden>Tidak ada hasil. Coba “flutter” atau “kontak”.</p>
+        <div class="palette__foot" aria-hidden="true">
+          <span><kbd>↑</kbd><kbd>↓</kbd> pilih</span>
+          <span><kbd>↵</kbd> buka</span>
+          <span><kbd>?</kbd> bantuan</span>
+          <span><kbd>esc</kbd> tutup</span>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <button class="backtop" id="backTop" type="button" aria-label="Kembali ke atas" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <noscript>
+      <p class="noscript">JavaScript nonaktif — navigasi lewat tautan tetap berfungsi.</p>
+    </noscript>
   </body>
 </html>
-
-<!-- Update Repo -->
-<!-- 
-git remote add origin https://github.com/HanzzWkwk/My-Portofolio.git
-git add .
-git commit -M "apakek"
-git branch -M main
-git push -u origin main -->
