@@ -31,6 +31,7 @@ nav {
   padding-left: 30px;
   padding-right: 10px;
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 0rem;
   justify-content: space-between;
@@ -53,12 +54,25 @@ nav .item a {
   text-decoration: none;
   justify-content: center;
   color: white;
-  padding: 35px;
+  padding: 38px;
   padding-top: 26px;
-  padding-bottom: 15.6px;
+  padding-bottom: 22px;
   margin-left: 0px;
   margin-right: 0px;
   transition: 0.2s ease;
+  align-items: center;
+}
+nav .item {
+  display: flex;
+  flex-direction: row;
+}
+nav .item .icn .ig,
+nav .item .icn .gh,
+nav .item .icn .lkd {
+  gap: 0px;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 16px;
 }
 nav .item a:hover {
   background-color: #70b2b2;
@@ -69,6 +83,11 @@ nav .item {
   -ms-flex-align: start;
   list-style-type: none;
   position: sticky;
+}
+nav .items a i[data-feather] {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
 }
 
 /* Hero */
