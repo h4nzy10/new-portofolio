@@ -192,6 +192,11 @@ figcaption {
 .skip:focus {
   transform: translateY(0);
 }
+nav .items a i[data-feather] {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
 
 .sr-only {
   position: absolute;
